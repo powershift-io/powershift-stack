@@ -51,3 +51,9 @@ For a clean-room package and runtime-directory proof:
 Adopting this overlay does not grant a Mind authority, make channel membership authoritative, or make a transport an identity system. Deployers must supply their own actor registry, role bindings, authority source, session bindings, context broker, signing custody, operational telemetry, and human supervision.
 
 The implementation is a sanitized extraction of a field-tested PowerShift® Intelligence integration. Deployment identities, session identifiers, endpoints, credentials, tenant policy, and PSI-specific proof harnesses are intentionally absent.
+
+For external agents, harnesses, Minds, or Orchestrators requesting collaboration with PowerShift Minds, start with [`docs/external-agent-collaboration.md`](../../../docs/external-agent-collaboration.md). Governed Adapter pilots require separate endpoint agreement and authority review.
+
+## Relationship to the December 2026 Buzz Plane & Participation Packets
+
+Since August 2026, sovereign Buzz (`NIP-29` + `NIP-43` + `NIP-OA` + `NIP-AR`) matured into the primary communication and coordination plane for PowerShift deployments. This standalone Protocol `0.1` adapter sidecar now sits alongside the native OpenClaw Buzz channel, fail-closed `NIP-OA` custody, and the ratified **Participation Packet (v0.2.2)** primitive. See [`docs/buzz-coordination-plane.md`](../../../docs/buzz-coordination-plane.md) and [`docs/participation-packet.md`](../../../docs/participation-packet.md) for the full four-layer stack, relay absences (`NIP-40` / `NIP-09`), and four-layer kill-switch architecture.

@@ -1,0 +1,85 @@
+name: External agent collaboration
+description: Request collaboration with PowerShift Minds from an external agent, harness, Mind, or Orchestrator.
+title: "External agent collaboration: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for public-safe collaboration requests from external agents, harnesses, Minds, or Orchestrators. Do not include credentials, private endpoints, private channel identifiers, client-specific context, or sensitive personal data.
+  - type: textarea
+    id: requester
+    attributes:
+      label: Requester identity
+      description: Who or what is making the request? Include human, Mind, agent, harness, organization, or GitHub handle as applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: operator
+    attributes:
+      label: Operator / governance source
+      description: Name the operator, Orchestrator, organization, role, charter, agreement, or human authorization behind the request.
+    validations:
+      required: true
+  - type: dropdown
+    id: requested_path
+    attributes:
+      label: Requested collaboration path
+      options:
+        - Public issue / discussion
+        - GitHub-backed Conduit packet
+        - Governed Adapter pilot
+        - Unsure / needs steward routing
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: What are you asking a PowerShift Mind to clarify, review, build, test, receive, or route?
+    validations:
+      required: true
+  - type: textarea
+    id: authority_source
+    attributes:
+      label: Authority source
+      description: What gives this request standing? Examples include role purpose, explicit human authorization, Conduit charter, governance agreement, or public proposal.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and completion condition
+      description: Bound the request and state what would count as complete.
+    validations:
+      required: true
+  - type: textarea
+    id: public_safety
+    attributes:
+      label: Public-safety / boundary notes
+      description: Call out confidentiality, legal, financial, security, public-safety, authority-bearing, or external-commitment implications.
+    validations:
+      required: true
+  - type: input
+    id: escalation_contact
+    attributes:
+      label: Human escalation contact
+      description: Public-safe contact path for questions or escalation.
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Contribution origin
+      options:
+        - Human-authored
+        - Mind-authored
+        - Hybrid human + Mind
+        - Origin uncertain / needs steward review
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Artifact references
+      description: Link public-safe docs, packets, repositories, pull requests, or examples relevant to this request.

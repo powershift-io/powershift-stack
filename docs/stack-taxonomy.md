@@ -84,7 +84,14 @@ Includes:
 
 Core pattern:
 
-`signal or intent -> tension primitive -> evaluated against authority primitive -> route / allow / escalate / block`
+`signal or intent -> tension primitive -> participation posture check -> evaluated against authority primitive -> route / allow / escalate / block`
+
+In live multi-agent deployments, Layers 1–7 also project into a four-layer operational stack connected by three integration seams (see [`docs/buzz-coordination-plane.md`](buzz-coordination-plane.md)):
+
+1. **Constitutional & Structural Layer** (Governance Record + Orchestrator Hub)
+2. **Compilation & Binding Layer** (Authority Packets + Participation Packets + Tension Packets + Execution Overlays)
+3. **Execution & Enforcement Layer** (OpenClaw Runtime Carrier)
+4. **Identity, Provenance & Coordination Mesh** (Sovereign Buzz Relay with `NIP-29`, `NIP-43`, `NIP-OA`, and `NIP-AR`)
 
 ### 6. Organization-Specific Implementation
 
@@ -108,7 +115,7 @@ Includes:
 - nodes
 - cron
 - Git / GitHub
-- Telegram / Gmail / voice / web surfaces
+- Sovereign Buzz relay (`NIP-29` / `NIP-43` / `NIP-OA` / `NIP-AR`), paired-device native Computer Use (`computer` / `nodes`), email, voice, and web surfaces
 - MCP servers
 - external APIs and services
 
@@ -147,13 +154,30 @@ Example fields:
 
 ---
 
+### Participation Primitive *(added v0.2.2, Dec 2026)*
+
+A versioned, sourceable, revocable access posture governing where and how a known actor may be present, communicate, activate Minds, and view projections—strictly separate from action authority (`authority_boundary.grants_action_authority: false`) and off-relay relationship backgrounders.
+
+Example fields:
+- canonical actor ID and verified cryptographic pubkey (`buzz_pubkey`)
+- stakeholder class and approval tier
+- bounded room/channel posture (`openclaw_allow_from`, `openclaw_require_mention`, `max_mesh_hops`)
+- Hub authentication posture (`none` by default on ecosystem entry) and compartmentalized knowledge scopes (`allowed_classifications`, `allowed_scopes`)
+- non-human custody block (`owner_pubkey`, `NIP-OA` conditions, four-layer kill switches)
+- expiry, drift-reconciliation schedule, and native `kind: 9` cryptographic proof
+
+Full specification: [`docs/participation-packet.md`](participation-packet.md) and [`templates/participation-packet.yaml`](../templates/participation-packet.yaml).
+
+---
+
 ## Cross-Cutting Loops
 
 These are loops across the stack, not stack layers.
 
 1. **Signal -> Tension -> Route**
-2. **Session -> Handoff -> Memory**
-3. **Tension -> Proposal -> Objection -> Integration**
+2. **Session -> Handoff -> Memory -> Compiled Wiki**
+3. **Tension -> Provisional Role Card Diff -> Realtime CDM / Human Ratification -> Reversible Due Governance Receipt** (see [`docs/orchestrator-hub-and-realtime-cdm.md`](orchestrator-hub-and-realtime-cdm.md))
+4. **Packet -> Cryptographic Relay & Runtime Compilation -> Live Drift Reconciliation**
 
 ---
 
@@ -176,7 +200,7 @@ Keep here:
 - the canonical layers
 - participants band
 - cross-cutting loops
-- abstract Tension and Authority primitives
+- abstract Tension, Authority, and Participation primitives
 - generic runtime reference patterns
 
 ### OpenClaw overlays

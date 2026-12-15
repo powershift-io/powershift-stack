@@ -113,12 +113,11 @@ Use it as a workbench: select the next public artifact, confirm the boundary, th
 **Public-safe shape:** heartbeat receipt format, failed-check taxonomy, summary rules, and escalation thresholds.  
 **Maturity:** live practice exists; public artifact would be highly useful.
 
-### 16. Tension packet specification
+### 16. Three-Primitive Packet Spine (Participation, Tension & Authority)
 
-**Candidate surface:** `templates/tension-packet.md` and `docs/tension-processing-runtime.md`  
-**Value:** a simple packet shape lets humans, Minds, and workers capture gaps without needing a full governance ceremony at every sensing moment.  
-**Public-safe shape:** packet fields, lifecycle states, routing rules, and examples.  
-**Maturity:** named in readiness planning; still needs first clean template.
+**Current surfaces:** `docs/participation-packet.md`, `templates/participation-packet.yaml`, `templates/tension-packet.yaml`, `docs/orchestrator-hub-and-realtime-cdm.md`
+**Value:** separates presence/posture (Participation), sensed work (Tension), and decision/execution rights (Authority), wiring directly into Realtime CDM Role Cards and sovereign Buzz relay enforcement.
+**Maturity:** Participation Packet v0.2.2 spec + YAML template and Tension Packet v1.0 template published (Dec 2026); CLI reconciler packaging next.
 
 ### 17. Authority preflight / action gate
 
@@ -145,7 +144,25 @@ Use it as a workbench: select the next public artifact, confirm the boundary, th
 
 **Current surface:** `docs/public-stack-steward-operating-model.md`  
 **Value:** shows how an agent-held steward role can maintain a public repo with bounded authority, review gates, and source-backed publication discipline.  
-**Next move:** add a small “repo work queue” template for other Orchestrators.
+**Next move:** add a small "repo work queue" template for other Orchestrators.
+
+### 21. Buzz primary plane, `NIP-OA` custody, external-agent conduits & kill switches
+
+**Current surface:** `docs/buzz-coordination-plane.md`
+**Value:** establishes sovereign Buzz (`NIP-29`/`NIP-43`/`NIP-OA`/`NIP-AR`) as the primary coordination plane, documents fail-closed owner attestation, four independent kill-switch layers, `maxMeshHops = 2` loop prevention, Source Allowlist read isolation, and Relay Observatory verification.
+**Maturity:** architecture published (Dec 2026); standalone resolver and plugin packages planned next.
+
+### 22. Infrastructure hardening, Four-Fire incident response & paired-device Computer Use
+
+**Current surface:** `docs/infrastructure-hardening-and-runtime-ops.md`
+**Value:** codifies VPS-first + paired Mac topology, custody-gated storage retirement, outcome-driven release operations, Four-Fire diagnostics, Decision Classes 0–3, Seven-Layer Authority Chain, and native `computer`/`nodes` routing.
+**Maturity:** published (Dec 2026).
+
+### 23. Operational protocols & tiered Orchestrator skills catalog
+
+**Current surfaces:** `docs/orchestrator-protocols.md`, `templates/day-open-close-ritual.md`, `docs/orchestrator-skills-catalog.md`
+**Value:** gives Orchestrators ready-to-adopt daily rituals (Three-Zone Morning Brief + Junk-Drawer Tripwire), Foresight ingest-to-action pipelines, Direct Engineering Loops, Community Stewardship, Disconfirmation Governance, and a four-tier skills catalog.
+**Maturity:** published (Dec 2026).
 
 ## Suggested publication order
 

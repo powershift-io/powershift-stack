@@ -1,0 +1,166 @@
+# Participation Packet Template (v0.2.2)
+# Canonical spec: docs/participation-packet.md
+#
+# Invariants:
+# - Store canonical packets in versioned Git / governed records, never full packets on a Nostr relay.
+# - Never store private keys (nsec), raw authTag values, raw email addresses, or backgrounder prose in YAML.
+# - authority_boundary.grants_action_authority MUST remain false.
+# - When surfaces.hub.authenticated_access is "none", actor_identifiers.hub_actor_id MUST be null.
+# - Transition draft -> proposed via approval.required_tier, and proposed -> active strictly after cryptographic proof.
+
+schema_version: "0.2.2"
+packet_id: "ppkt:<scope>:<actor-slug>:<YYYY-MM-DD>"
+version: "0.2.2"
+status: draft                    # draft | proposed | active | suspended | expired | revoked | superseded
+preset: standard                 # standard | collaborator-lite
+
+actor:
+  type: person                   # person | mind | agent | bot | organization
+  display_name: "<Actor Display Name>"
+  canonical_actor_id: "actor:<type>:<slug>"
+
+actor_identifiers:
+  buzz_pubkey: null              # Required before proposed -> active: 64-char lowercase hex
+  buzz_npub: null                # Bech32 alias; must decode to buzz_pubkey
+  hub_actor_id: null             # Application actor UUID; MUST be null when hub.authenticated_access is none
+  hub_user_id: null              # Auth provider user UUID; strictly off-relay (prohibited_fields)
+  email_hash: null               # SHA-256 hex only; never raw email; strictly off-relay
+
+stakeholder_class: existing_orchestrator
+# Allowed values:
+#   prospective_orchestrator | professional_collaborator | community_participant
+#   existing_orchestrator | bootstrap_client | mind_agent_bot_role
+
+# --- REQUIRED ONLY FOR stakeholder_class: mind_agent_bot_role ---
+# custody:
+#   owner_pubkey: "<64-char-hex-owner-pubkey>"
+#   nip_oa_required: true
+#   nip_oa_conditions: "created_at<UNIX_TS>"  # Use "" for persistent Sovereign Minds; time-bound for pilots/specialists
+#   auth_tag_secret_ref: "<vault-secret-ref>" # Secret pointer only; never raw authTag or owner nsec
+#   key_custody_boundary: openclaw_secret_store # openclaw_secret_store | 1password_exec | buzz_desktop_local | external_conduit
+#   kill_switches:
+#     turn_stop: "client_stop_button"
+#     operational_pause: "conduit_pause_flag"
+#     technical_pause: "runtime_account_or_plugin_disable"
+#     relay_revocation: "nip29_9001_remove_user_and_openclaw_allowlist_strip"
+
+approval:
+  required_tier: engine_room_or_orchestrator  # environment_steward | engine_room_or_orchestrator
+  approved_by: null
+  approved_at: null
+
+environment:
+  type: hosted_buzz_relay
+  id: "<relay-environment-id>"
+  owner: "<stewarding-circle>"
+
+participation_posture:
+  posture: sovereign_operator    # sandbox_participant | project_collaborator | community_discovery | sovereign_operator | service_transition | scoped_non_human
+  write_access: scoped_rooms     # read_only | scoped_rooms
+  observation_allowed: true
+  governed_action_authority: false
+
+surfaces:
+  buzz:
+    relay_url: "wss://<sovereign-relay-host>"
+    relay_self_pubkey: "<64-char-hex-nip11-self-pubkey>"
+    nip43_relay_admission: required
+    dm_policy: none              # none | scoped
+    rooms:
+      - room_id: "<room-uuid>"
+        room_name: "<Room Name>"
+        visibility: unlisted     # unlisted | public
+        nip29_role: member       # member | bot | admin
+        openclaw_allow_from: true
+        openclaw_require_mention: true
+        allowed_mentions: ["<mind-handle>"]
+        max_mesh_hops: 2
+  hub:
+    authenticated_access: none   # none | read_only | tenant_scoped | operator_workbench
+    views: []
+    fail_closed: true
+  okf_wiki:
+    projection_scope: none       # none | public_only | scoped_bundles
+    allowed_classifications: ["public"]
+    allowed_scopes: []           # Required for community/tenant/client/prospect compartments
+    classification_ceiling: public
+    hydration_allowed: false
+    fail_closed: true
+
+mind_access:
+  allowed_minds: ["<mind-id>"]
+  allowed_action_classes: ["conversation", "informational_lookup"]
+  requires_human_review: true
+
+context_access:
+  relationship_backgrounder: none  # none | summary_only | steward_only (strictly off-relay)
+  backgrounder_ref: null           # Opaque pointer { psi_id, repo, path, version, sha256, classification, reviewed_at }
+  tenant_scope: none
+  source_scope: []
+
+authority_boundary:
+  grants_action_authority: false   # INVARIANT: MUST always be false
+  authority_packet_refs: []
+  excluded:
+    - governance_decision
+    - financial_commitment
+    - deployment
+    - database_write
+    - external_commitment
+    - relay_administration
+
+relay_projection:
+  mode: none                       # none | steward_room_receipt_only
+  steward_room_id: null
+  prohibited_fields:
+    - context_access.relationship_backgrounder
+    - context_access.backgrounder_ref
+    - actor_identifiers.hub_user_id
+    - actor_identifiers.email_hash
+    - source_refs
+    - offboarding.revocation_reason
+
+duration:
+  starts_at: null                  # ISO-8601 UTC
+  review_at: null                  # ISO-8601 UTC
+  expires_at: null                 # Mandatory for prospective_orchestrator & professional_collaborator (<=90d for collaborator-lite)
+  renewal_cadence: "90d"
+
+reconciliation:
+  drift_check_cadence: "24h"
+  backgrounder_hash_watch: true
+  expiry_enforcer:
+    - compiler_reconciler          # Required because NIP-40 auto-expiry is absent on baseline relays
+
+steward:
+  role: "<Environment Steward Role>"
+  actor: "actor:<type>:<steward-slug>"
+  sponsor: "actor:person:<sponsor-slug>"  # Receives 7-day pre-expiry notice
+
+proof:
+  required:
+    - actor_pubkey_verified
+    - nip43_relay_admission_verified
+    - nip29_39002_room_role_verified
+    - openclaw_allowlist_verified
+    - native_kind9_nonce_verified
+  challenge_nonce: null
+  native_nonce_event_id: null
+  nip29_membership_event_ids: []
+  nip_oa_profile_event_id: null
+  openclaw_config_sha256: null
+  verified_at: null
+  verified_by: null
+  caveats: []
+
+offboarding:
+  remove_nip43_relay_membership: true
+  remove_nip29_room_roles: true
+  remove_openclaw_allowlists: true
+  invalidate_hub_okf_projections: true
+  publish_steward_receipt_update: false
+  retain_proof_receipts: true
+  notify_steward: true
+
+source_refs:
+  - "docs/participation-packet.md"

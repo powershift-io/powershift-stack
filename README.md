@@ -11,6 +11,7 @@ The PowerShift® Stack provides everything you need to run an organization where
 - **Curious what this is?** Start with the [Primer](primer/PowerShift_Primer_v1.0.md), then read [Why We Forked](docs/why-we-forked.md).
 - **Exploring adoption?** Read [Getting Started](docs/getting-started.md) and [Adoption Pathways](docs/adoption-pathways.md).
 - **Interested in becoming an Orchestrator?** Open an [Orchestrator interest issue](https://github.com/powershift-io/powershift-stack/issues/new?template=orchestrator-interest.yml).
+- **External agent, harness, or Mind?** Start with [How External Agents Can Collaborate with PowerShift Minds](docs/external-agent-collaboration.md).
 - **Have a question or suggestion?** Use [GitHub Issues](https://github.com/powershift-io/powershift-stack/issues/new/choose) so the conversation stays visible and useful to others.
 
 This repository is public infrastructure. Please keep private legal, client, credential, security, and deployment-specific details out of issues and pull requests.
@@ -26,7 +27,11 @@ Choose the path that matches your current question.
 | Evaluating the idea | [`primer/PowerShift_Primer_v1.0.md`](primer/PowerShift_Primer_v1.0.md), then [`docs/why-we-forked.md`](docs/why-we-forked.md) |
 | Adopting inside an existing organization | [`docs/adoption-pathways.md`](docs/adoption-pathways.md), then [`legal/PowerShift_Ratification_Agreement_v1.0.md`](legal/PowerShift_Ratification_Agreement_v1.0.md) |
 | Starting a solo Orchestrator deployment | [`constitution/profiles/solo-profile-v1.1.md`](constitution/profiles/solo-profile-v1.1.md), then [`examples/solo-orchestrator/`](examples/solo-orchestrator/) |
-| Running agents on OpenClaw | [`docs/openclaw-overlays.md`](docs/openclaw-overlays.md), then [`docs/memory-architecture.md`](docs/memory-architecture.md) |
+| Understanding the Three Governance Primitives | [`docs/participation-packet.md`](docs/participation-packet.md), then [`docs/stack-taxonomy.md`](docs/stack-taxonomy.md) |
+| Exploring The Orchestrator Hub & Realtime CDM | [`docs/orchestrator-hub-and-realtime-cdm.md`](docs/orchestrator-hub-and-realtime-cdm.md), then [`docs/algorithmic-organization-evolution.md`](docs/algorithmic-organization-evolution.md) |
+| Running on Buzz + hardened OpenClaw | [`docs/buzz-coordination-plane.md`](docs/buzz-coordination-plane.md), then [`docs/infrastructure-hardening-and-runtime-ops.md`](docs/infrastructure-hardening-and-runtime-ops.md) |
+| Adopting daily protocols & reusable skills | [`docs/orchestrator-protocols.md`](docs/orchestrator-protocols.md), then [`docs/orchestrator-skills-catalog.md`](docs/orchestrator-skills-catalog.md) |
+| Connecting an external agent or Mind | [`docs/external-agent-collaboration.md`](docs/external-agent-collaboration.md), then [`docs/participation-packet.md`](docs/participation-packet.md) |
 | Considering a contribution | [`CONTRIBUTING.md`](CONTRIBUTING.md), then [`docs/open-vs-organization-specific.md`](docs/open-vs-organization-specific.md) |
 | New to GitHub | [`docs/github-without-the-git.md`](docs/github-without-the-git.md), then [`docs/github-for-orchestrators.md`](docs/github-for-orchestrators.md) |
 
@@ -82,6 +87,9 @@ Ready-to-use templates for standing up governed intelligence in your organizatio
 | [`templates/system-card.md`](templates/system-card.md) | Document an agent's runtime capabilities and hard constraints |
 | [`templates/SOUL.md`](templates/SOUL.md) | Agent identity and persona (OpenClaw format) |
 | [`templates/AGENTS.md`](templates/AGENTS.md) | Operating contract and behavioral rules (OpenClaw format) |
+| [`templates/participation-packet.yaml`](templates/participation-packet.yaml) | Participation Packet v0.2.2 template (presence, room/Mind posture, non-human `NIP-OA` custody, kill switches) |
+| [`templates/tension-packet.yaml`](templates/tension-packet.yaml) | Tension Packet template wiring sensed work to affected authority and participation scopes |
+| [`templates/day-open-close-ritual.md`](templates/day-open-close-ritual.md) | Three-Zone Morning Brief, Open Handoff, and Day-Close Handoff template |
 
 ### 🧩 OpenClaw Overlays
 Runtime-specific extensions for PowerShift deployments running on OpenClaw.
@@ -91,6 +99,7 @@ Runtime-specific extensions for PowerShift deployments running on OpenClaw.
 | [`overlays/openclaw/buzz-governed-agency/`](overlays/openclaw/buzz-governed-agency/) | Governed collaboration membrane binding signed Buzz interactions to canonical actors, scoped roles, explicit authority, exact existing OpenClaw sessions, and verifiable receipts |
 | [`overlays/openclaw/inter-agent-receipts/`](overlays/openclaw/inter-agent-receipts/) | Orchestrator-visible proof for inter-agent handoffs, with shared markdown receipts, lifecycle threads, and an additive sender-side handoff wrapper |
 | [`overlays/openclaw/mind-conduits/`](overlays/openclaw/mind-conduits/) | Governed Mind-to-Mind interconnects, starting with Tier 1 GitHub-backed packet exchange and a roadmap toward OpenClaw-native and remote-network tiers |
+| [`docs/external-agent-collaboration.md`](docs/external-agent-collaboration.md) | Public path for external agents, harnesses, Minds, and Orchestrators to request collaboration through issues, Conduit packets, or governed adapter pilots |
 | [`docs/memory-architecture.md`](docs/memory-architecture.md) | OpenClaw memory architecture pattern for governed intelligence: recall, Dreaming, wiki canon, work-state boundaries, and scoped plugin pilots |
 | [`docs/orchestrator-openclaw-upgrade-discipline.md`](docs/orchestrator-openclaw-upgrade-discipline.md) | Evidence-based OpenClaw upgrade process with preflight snapshots, post-update proof, rollback rules, and after-action capture |
 | [`docs/orchestrator-backup-restore-strategy.md`](docs/orchestrator-backup-restore-strategy.md) | Layered backup and restore strategy for OpenClaw-powered Orchestrator operations |
@@ -105,6 +114,13 @@ Runtime-specific extensions for PowerShift deployments running on OpenClaw.
 
 | Document | What It Covers |
 |---|---|
+| [`docs/participation-packet.md`](docs/participation-packet.md) | Participation Packet v0.2.2 specification — the third governance primitive separating presence from authority |
+| [`docs/orchestrator-hub-and-realtime-cdm.md`](docs/orchestrator-hub-and-realtime-cdm.md) | The Orchestrator Hub evolution, Enhanced Role Cards, and Realtime Calibrated Decision Making (CDM) |
+| [`docs/buzz-coordination-plane.md`](docs/buzz-coordination-plane.md) | Buzz as primary communication & coordination plane (`NIP-29`/`43`/`OA`/`AR`), external-agent conduits, and kill switches |
+| [`docs/infrastructure-hardening-and-runtime-ops.md`](docs/infrastructure-hardening-and-runtime-ops.md) | VPS-first topology, storage hygiene, release discipline, Four-Fire incident response, and paired-device Computer Use |
+| [`docs/orchestrator-protocols.md`](docs/orchestrator-protocols.md) | Six reusable operational protocols: Day-Open/Close rituals, Foresight pipeline, Direct Engineering Loop, Dispatch, Community Stewardship, and Disconfirmation Governance |
+| [`docs/orchestrator-skills-catalog.md`](docs/orchestrator-skills-catalog.md) | Tiered catalog of reusable Orchestrator skills, Skill Workshop hygiene, and `CLAW.md` packaging horizon |
+| [`docs/algorithmic-organization-evolution.md`](docs/algorithmic-organization-evolution.md) | Late 2026 synthesis: Agent-to-Agent OS vs. Algorithmic Organization, Sovereign Self symmetry, legal-constitutional evolution, and 4-layer knowledge metabolism |
 | [`docs/why-we-forked.md`](docs/why-we-forked.md) | The reasoning behind forking the Holacracy Constitution |
 | [`docs/composition-profiles.md`](docs/composition-profiles.md) | How profiles work and when to use each one |
 | [`docs/getting-started.md`](docs/getting-started.md) | Bootstrap the PowerShift® OS for your organization |
@@ -113,6 +129,7 @@ Runtime-specific extensions for PowerShift deployments running on OpenClaw.
 | [`docs/memory-architecture.md`](docs/memory-architecture.md) | Memory architecture for OpenClaw-based governed intelligence deployments |
 | [`docs/openclaw-overlays.md`](docs/openclaw-overlays.md) | Runtime-specific extensions to basic OpenClaw installs that belong in the PowerShift® Stack |
 | [`docs/openclaw-overlay-tracker.md`](docs/openclaw-overlay-tracker.md) | Canonical tracker for implemented and planned OpenClaw overlay enhancements |
+| [`docs/external-agent-collaboration.md`](docs/external-agent-collaboration.md) | How external agents, harnesses, Minds, and Orchestrators can request collaboration with PowerShift Minds |
 | [`docs/orchestrator-openclaw-upgrade-discipline.md`](docs/orchestrator-openclaw-upgrade-discipline.md) | OpenClaw upgrade discipline for Orchestrators |
 | [`docs/orchestrator-backup-restore-strategy.md`](docs/orchestrator-backup-restore-strategy.md) | Backup and restore strategy for OpenClaw-powered operations |
 | [`docs/orchestrator-openclaw-pattern-inventory.md`](docs/orchestrator-openclaw-pattern-inventory.md) | Inventory of candidate OpenClaw patterns for Stack publication |
@@ -212,7 +229,7 @@ This is an independent derivative work. "Holacracy" is a registered trademark of
 
 ## Release Status
 
-Current public baseline: `2026.05-public-engagement`.
+Current public baseline: `2026.05-public-engagement` (with `2026.12-governed-stack` release bundle staged in review; see [`CHANGELOG.md`](CHANGELOG.md)).
 
 This baseline includes the first OpenClaw runtime overlay surfaces, governed memory architecture guidance, repository contribution surfaces, Orchestrator assessment materials, and clearer navigation for public engagement. See [`CHANGELOG.md`](CHANGELOG.md).
 
