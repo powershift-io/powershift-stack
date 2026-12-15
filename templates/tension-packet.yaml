@@ -1,0 +1,40 @@
+# Tension Packet Template (v1.0)
+# Captures sensed gaps, operational needs, risks, or governance proposals in a machine-legible envelope.
+# References Participation Packets for visibility and Authority Packets for decision/ratification rights.
+
+schema_version: "1.0"
+packet_ref: "tpkt:<circle-slug>:<YYYY-MM-DD>-<short-slug>"
+created_at: "<ISO-8601-UTC>"
+status: open                     # open | triaged | routed | in_session | resolved | deferred | retracted
+
+sensed_by:
+  actor_id: "actor:<type>:<slug>"
+  role: "<Role Name or Unrouted>"
+  epistemic_label: observed      # verified | observed | informed_interpretation | unverified
+
+framing:
+  title: "<Short descriptive title of the gap between what is and what could be>"
+  what_is: "<Observed current reality with concrete evidence>"
+  what_could_be: "<Desired state or capability>"
+  evidence_refs:
+    - "<path-or-receipt-ref>"
+
+routing:
+  routing_decision: governance   # tactical | governance | role_design | source_gap
+  proposed_processing_circle_id: "<circle-id-or-slug>"
+  affected_authority_refs:
+    - "<role-or-authority-packet-ref>"
+  participation_scope_refs:
+    - "<participation-packet-or-room-scope>"
+  urgency: normal                # low | normal | elevated | immediate
+  readiness: ready               # needs_evidence | ready | blocked
+
+proposed_move:
+  summary: "<Concrete proposed operational action or structural Role Card diff>"
+  cdm_eligible: true             # false if touching legal/financial/constitutional human-reserved boundaries
+  reversibility: "1-click governance revert / bounded rollback"
+
+resolution:
+  disposition: null              # auto_adopted_cdm | orchestrator_ratified | tactical_completed | deferred | withdrawn
+  receipt_ref: null
+  closed_at: null
