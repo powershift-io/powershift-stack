@@ -39,7 +39,7 @@ And they can package substrate-facing implementation surfaces such as:
 - nodes
 - cron
 - Git / GitHub
-- Telegram / Gmail / voice / web surfaces
+- Sovereign Buzz relay (`NIP-29` / `NIP-43` / `NIP-OA` / `NIP-AR`), paired-device native Computer Use (`computer` / `nodes`), email, voice, and web surfaces
 - MCP servers
 - external APIs
 
@@ -153,6 +153,16 @@ Current maturity:
 - **implemented now:** architectural guide and baseline configuration pattern
 - **planned next:** memory architecture ledger template and Dreaming audit protocol
 - **planned later:** packaged pilot reports for `active-memory` and `lossless-claw` once measured in reference deployments
+
+### Late 2026 Field-Proven Patterns & Overlays
+
+Field operations between August and December 2026 established six additional runtime overlay patterns documented in this repository:
+
+- **Participation Packet Specification & Drift Auditing:** [`docs/participation-packet.md`](participation-packet.md) and [`templates/participation-packet.yaml`](../templates/participation-packet.yaml) — separates presence, Mind activation, non-human custody, and knowledge projection from action authority, with live `NIP-29`/`NIP-43`/`NIP-OA`/`NIP-AR` proof.
+- **Buzz Primary Plane, `NIP-OA` Custody & External-Agent Conduit:** [`docs/buzz-coordination-plane.md`](buzz-coordination-plane.md) — sovereign relay architecture, fail-closed `NIP-OA` `SecretRef` custody, four-layer kill switches, `maxMeshHops = 2` loop safety, and the zero-privilege Relay Observatory pattern.
+- **The Orchestrator Hub & Realtime CDM:** [`docs/orchestrator-hub-and-realtime-cdm.md`](orchestrator-hub-and-realtime-cdm.md) — Enhanced Role Cards, deterministic graph pre-checks, dual-model calibrated predicates, sovereign-by-default holarchy visibility, and the `openai-decisions` calibration skill pattern.
+- **Infrastructure Hardening & Paired-Device Computer Use:** [`docs/infrastructure-hardening-and-runtime-ops.md`](infrastructure-hardening-and-runtime-ops.md) — VPS-first serving + paired workstation nodes, custody-gated storage retirement, outcome-driven release ops, Four-Fire incident response, Decision Classes 0–3, and native `computer`/`nodes` routing.
+- **Operational Protocols & Skills Catalog:** [`docs/orchestrator-protocols.md`](orchestrator-protocols.md) and [`docs/orchestrator-skills-catalog.md`](orchestrator-skills-catalog.md) — Day-Open/Day-Close rituals, Foresight ingest-to-action pipeline, Direct Engineering Loop, Community Stewardship, Disconfirmation Governance, and tiered Orchestrator skills (including `CLAW.md` Agent Templates as an emerging packaging substrate).
 
 ## Packaging rule
 

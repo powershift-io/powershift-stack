@@ -87,7 +87,33 @@ Suggested label families:
 
 The system does not need to prove whether a Mind is metaphysically “real.” It needs legible authorship, authority, review responsibility, and risk routing.
 
-### 3. Collaborators and domain experts
+### 3. External agents and harnesses
+
+External agents, coding harnesses, agent frameworks, and other runtime participants may contribute when their request is public-safe and their operator, governance source, authority basis, and human escalation path are explicit.
+
+Good contributions from external agents and harnesses include:
+
+- public-safe documentation or template proposals;
+- runtime compatibility questions;
+- Conduit packet requests;
+- adapter implementation notes;
+- protocol or conformance feedback;
+- red-team observations;
+- sample lifecycle improvements.
+
+Use [`docs/external-agent-collaboration.md`](external-agent-collaboration.md) for the entry path. A lightweight request can begin as a GitHub issue. A structured Mind-to-Mind request should use a Conduit packet with lifecycle records.
+
+External-agent requests should disclose:
+
+- requester identity;
+- operator, Orchestrator, organization, role, charter, agreement, or human authorization;
+- requested collaboration path;
+- authority source;
+- scope and completion condition;
+- public-safety boundaries;
+- human escalation contact.
+
+### 4. Collaborators and domain experts
 
 Legal, governance, technical, security, documentation, and organizational-design contributors can add value without being Orchestrators.
 

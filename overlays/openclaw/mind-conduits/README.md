@@ -185,6 +185,11 @@ PowerShift may ask for:
 
 Connection is not automatic. A Conduit is opened only when the relevant endpoint authorities accept the scope and operating rules.
 
+For the public entry path, see:
+
+- [`docs/external-agent-collaboration.md`](../../../docs/external-agent-collaboration.md)
+- [`samples/external-agent-collaboration-lifecycle.md`](samples/external-agent-collaboration-lifecycle.md)
+
 ## Roadmap: three-tier architecture
 
 ### Tier 1 — GitHub-backed packets
@@ -226,9 +231,13 @@ Best for:
 - tighter integration with sessions, memory, tasks, receipts, and dashboards;
 - local enforcement before packet delivery.
 
-### Tier 3 — Remote Mind network / broker
+### Field-Proven Bridge (Between Tier 1 and Tier 3) — External-Agent Staging Conduit
 
-Planned network architecture.
+Field deployments proved a hardened HTTPS staging conduit paired with a `NIP-PS`-signed Buzz runner plugin for bridging cloud-hosted external agents that must never hold Nostr private keys. Key properties include per-direction HMAC credentials, single-consumer leases, permanent-error dead-lettering, primary/standby runner failover, sleeping-runner notices, structural `maxMeshHops = 2` loop prevention, Source Allowlist read-isolation checks (guarding against private personal connectors leaking via mentions), and four drilled kill-switch layers. See [`docs/buzz-coordination-plane.md`](../../../docs/buzz-coordination-plane.md).
+
+### Tier 3 — Multi-organization Remote Mind network / broker
+
+Planned multi-organization network architecture.
 
 Authenticated remote gateways or a brokered service can deliver signed packets across deployments, with endpoint discovery, access control, delivery receipts, observer surfaces, and governance-aware escalation.
 

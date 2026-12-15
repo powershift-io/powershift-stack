@@ -210,3 +210,8 @@ Track status in:
 ## Design rule
 
 This surface is **clarity-safe**. It records structured rationale and evidence, not raw hidden chain-of-thought.
+
+## Late 2026 Extensions: Direct Engineering Loop & Relay-Visible Receipts
+
+- **Direct Engineering Loop:** Keep one implementation owner and one receipt identity through corrections and closure. Lifecycle transitions (`sent → received → acted → verified → closed`) act as evolving evidence states inside one canonical record. Separate transport admission from receiver acknowledgment, completed action, and visible destination-surface rendering. See [`docs/orchestrator-protocols.md`](../../../docs/orchestrator-protocols.md).
+- **Relay-visible cryptographic handoffs:** On a sovereign Buzz plane, the same Clarity discipline extends to signed event tags (`psi-handoff-id`, `psi-handoff-kind`, `psi-mesh-hop`), hop-terminal filing receipts in ingest rooms, idempotent stopped-turn/retraction receipts, and zero-privilege local verification via the Relay Observatory pattern. See [`docs/buzz-coordination-plane.md`](../../../docs/buzz-coordination-plane.md).

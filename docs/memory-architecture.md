@@ -385,3 +385,18 @@ Before declaring a deployment memory-ready, an Orchestrator should be able to an
 - What is the rollback path if memory behavior degrades?
 
 If those answers are not visible, the memory system is not governed yet.
+
+---
+
+## Late 2026 Context & Knowledge Metabolism Extensions
+
+Field operations between August and December 2026 extended this baseline into a four-layer metabolism:
+
+> **Evidence records. Memory retains selectively. The Wiki synthesizes. Governance authorizes. OKF packages. Projections make findable. Emits project outward.**
+
+- **Four distinct layers:** L1 Session & Context Memory (ephemeral, lane-bound) → L2 Durable Mind Memory (`MEMORY.md` + dated notes, governed by Dreaming promotion rules) → L3 Compiled Wiki (rebuildable, provenance-visible institutional synthesis) → L4 Governed Organizational Knowledge (OKF v0.2 bundles carrying stable `psi_id`, bitemporal validity, explicit supersession, and tombstones).
+- **8-tier privacy & retention matrix:** `public`, `internal`, `community`, `tenant`, `client`, `prospect`, `personal`, `restricted`. Classification follows content (most restrictive wins on mixed objects; derivatives inherit source classification; retention clocks begin on explicit closure events and remain invariant across file syncs). Knowledge visibility binds directly to Participation Packet compartment filters (`surfaces.okf_wiki`).
+- **Offline exact-pointer context library (`psi-context` pattern):** Pairs compiled wikis with a zero-model-dependency lexical/title/project/path catalog separating path identity from SHA-256 content revisions. Projects admitted Markdown into a dedicated human reading vault (leaving active agent Git checkouts untouched) with revision-checked edit returns.
+- **Long-horizon drift controls:** Separate mutable current-state projections from append-only events; audit always-loaded hot-context files against authoritative sources; rank authority, scope, and ratification above file timestamps; surface `unknown`, `unsupported`, and `conflicted` states honestly; and test retrieval against stale decoys.
+
+See [`docs/algorithmic-organization-evolution.md`](algorithmic-organization-evolution.md) and [`docs/participation-packet.md`](participation-packet.md) for the surrounding architecture.
